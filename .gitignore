@@ -155,3 +155,13 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# OCR language files
+*.traineddata
+*.traineddata.gz
+
+# Local generated files
+*.traineddata
+*.traineddata.gz
+supabase/.temp/
+supabase/.branches/

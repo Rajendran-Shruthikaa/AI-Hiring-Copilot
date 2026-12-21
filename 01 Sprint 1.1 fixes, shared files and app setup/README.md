@@ -54,7 +54,7 @@ The app is organised by feature. Each numbered folder holds its own `backend/` a
 | 16 | MGT-01 | Pipeline & Time-to-Hire Dashboard |
 | 17 | MGT-02 | Export Reports |
 
-`package.json` in the top folder builds and runs all of them together, so all 17 folders are needed.
+`package.json` in folder 01 builds and runs all of them together, so all 17 folders are needed.
 
 ### In this folder (01)
 
@@ -79,7 +79,7 @@ On a database that does not have them yet, run these in the Supabase SQL Editor,
 
 ### 2. Settings
 
-Create a file named `.env` in the top folder. Ask a teammate for the keys privately. **Never commit `.env`.**
+Create a file named `.env` in the `01 Sprint 1.1 fixes, shared files and app setup` folder. Ask a teammate for the keys privately. **Never commit `.env`.**
 
 | Variable | Purpose |
 |---|---|
@@ -94,13 +94,14 @@ Create a file named `.env` in the top folder. Ask a teammate for the keys privat
 
 ### 3. Install and run
 
-In the top folder:
+Open a terminal in the `01 Sprint 1.1 fixes, shared files and app setup` folder:
 
 ```bash
+cd "01 Sprint 1.1 fixes, shared files and app setup"
 npm install
 ```
 
-Then start the server and the website in two separate terminals:
+Then start the server and the website in two separate terminals, both in that folder:
 
 ```bash
 npm run server
@@ -118,7 +119,7 @@ Choose the tab that matches the account's role and use an `@surge.global` email.
 
 ## Testing
 
-Testing so far has been manual. Automated tests are not included yet. Run `npm run build` in the top folder to check that a change builds.
+Testing so far has been manual. Automated tests are not included yet. Run `npm run build` in folder 01 to check that a change builds.
 
 ## Responsible AI
 

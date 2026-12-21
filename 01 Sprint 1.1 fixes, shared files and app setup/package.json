@@ -39,7 +39,9 @@
     "@types/pdfkit": "0.17.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vercel/nft": "1.11.23",
     "@vitejs/plugin-react": "6.3.1",
+    "esbuild": "0.28.2",
     "typescript": "6.0.3",
     "typescript-server": "npm:typescript@5.9.3",
     "vite": "8.4.1"

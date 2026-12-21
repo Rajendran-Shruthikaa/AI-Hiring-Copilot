@@ -50,6 +50,7 @@ import { MessagesService } from '../../../13 HR-08 - Respectful Outcome Messages
 // Privacy, reports and history
 import { DataDeletionService } from '../../../14 HR-15 - Automatic Deletion After Retention Period/backend/src/privacy/candidate-data-deletion.service';
 import { RetentionService } from '../../../15 HR-16 - Extend Retention With Candidate Agreement/backend/src/privacy/data-retention.service';
+import { RetentionController } from '../../../15 HR-16 - Extend Retention With Candidate Agreement/backend/src/privacy/data-retention.controller';
 import { ReportsController } from '../../../16 MGT-01 - Pipeline & Time-to-Hire Dashboard/backend/src/reports/dashboard-and-reports.controller';
 import { ReportsService } from '../../../16 MGT-01 - Pipeline & Time-to-Hire Dashboard/backend/src/reports/dashboard-and-reports.service';
 import { GovernanceController } from './governance/home-and-audit.controller';
@@ -74,6 +75,7 @@ import { AuditLogService } from './governance/audit-log-viewer.service';
     ReportsController,
     GovernanceController,
     CronController,
+    RetentionController,
   ],
   providers: [
     SupabaseService,

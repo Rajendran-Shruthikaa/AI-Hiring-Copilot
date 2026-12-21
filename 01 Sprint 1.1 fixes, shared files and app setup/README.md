@@ -113,6 +113,21 @@ npm run website
 
 Open http://localhost:5173. Keep both terminals running. In Windows PowerShell, use `npm.cmd` if `npm` is blocked.
 
+## Hosting on Vercel
+
+One Vercel project serves both the website and the server. The owner of this repository imports it with these settings:
+
+| Setting | Value |
+|---|---|
+| Framework Preset | Other |
+| Root Directory | leave as the repository root |
+| Build Command | `node "01 Sprint 1.1 fixes, shared files and app setup/host-on-vercel.js"` |
+| Install Command | `echo ok` |
+
+Add these Environment Variables before deploying: `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_CV_EXTRACTION_ENABLED`.
+
+`host-on-vercel.js` builds the app for the web, and `hosted-server.js` answers the `/api` addresses there.
+
 ## Signing in
 
 Choose the tab that matches the account's role and use an `@surge.global` email. Ask the person who set up the database for the login details. Users are signed out after 30 minutes without activity.

@@ -1,267 +1,144 @@
-# AI-Assisted Hiring Copilot
+# HireLens: AI-Assisted Hiring Copilot
 
-## Project Overview
-
-AI-Assisted Hiring Copilot is a web-based recruitment support system designed to assist HR professionals with candidate screening, CV analysis, job requirement generation and evidence-based candidate comparison.
-
-The system supports responsible AI-assisted recruitment while maintaining human oversight over final hiring decisions.
+A recruitment support system that helps HR screen CVs with evidence, while people make every decision.
 
 ## Academic Project
 
 - Institution: APIIT Sri Lanka
 - Module: COMP50074 — Professional Practice and Project Management
-- Development Phase: Sprint 1.1
+- Development Phase: Sprint 1.2
 - Project Type: Group Software Development Project
 
-## Project Objectives
+## What it does
 
-- Reduce manual CV screening workload.
-- Assist HR professionals in generating job requirements.
-- Extract structured information from candidate CVs.
-- Identify potentially suspicious document content.
-- Support anonymised candidate screening.
-- Maintain human control over recruitment decisions.
-- Provide accountability through audit logging.
+Staff sign in with one of four roles: **HR**, **Interviewer**, **Hiring manager** or **Management**. Candidates do not have accounts, and the system sends no email.
 
-## Core Features
+- HR creates a position, gets a suggested skills list from the job description and approves it.
+- HR records how candidates gave consent, then uploads CVs in bulk. CVs still waiting for consent are stored but not scored.
+- Hidden or manipulative text is detected and flagged. Flagged CVs are never rejected automatically.
+- CVs are scored against the approved list with evidence, during blind screening.
+- HR ranks and shortlists. The AI never shortlists, rejects or hires.
+- Interviews, decisions, messages, retention and reports follow.
 
-### HR Dashboard
+## Technology
 
-- Secure HR authentication.
-- Job position creation and management.
-- AI-assisted job requirement generation.
-- Manual job requirement approval.
-- Blind candidate screening.
-- Requirement-based evidence matching.
-- Candidate comparison.
-- Manual shortlisting and application status management.
-- Document security warnings.
-
-### Candidate Dashboard
-
-- Secure candidate authentication.
-- View approved job positions.
-- Submit job applications.
-- Provide consent for AI-assisted CV processing.
-- Upload PDF and DOCX CV documents.
-- View extracted skills and structured information.
-- View CV processing results.
-- Monitor application status.
-
-### CV Processing
-
-- PDF text extraction.
-- DOCX text extraction.
-- Optical Character Recognition for scanned PDF documents.
-- Prototype hidden-text detection.
-- Suspicious instruction detection.
-- Skill extraction.
-- Optional AI-assisted structured profile extraction.
-- Requirement matching and supporting evidence.
-
-### Security and Privacy
-
-- Role-based access control.
-- Supabase Authentication.
-- Row Level Security.
-- Private CV storage.
-- Candidate AI consent enforcement.
-- Controlled anonymised screening summaries.
-- Human review requirements.
-- Audit logging.
-- Environment-based credential management.
-
-## Technology Stack
-
-| Component | Technology |
+| Part | Technology |
 |---|---|
 | Frontend | React, TypeScript, Vite |
 | Backend | NestJS, Node.js, TypeScript |
-| Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
-| File Storage | Supabase Storage |
-| Generative AI | Google Gemini API |
-| PDF Processing | PDF.js |
-| DOCX Processing | Mammoth |
-| OCR | Tesseract.js |
-| Version Control | Git and GitHub |
+| Database, sign-in, file storage | Supabase |
+| AI | Google Gemini API |
+| CV reading | PDF.js, Mammoth, Tesseract.js (OCR) |
 
-## System Architecture
+## Project structure
 
-The application follows a client-server architecture.
+The app is organised by feature. Each numbered folder holds its own `backend/` and `frontend/` files.
 
-The React frontend communicates with the NestJS backend through REST API endpoints.
+| Folder | Story | Feature |
+|---|---|---|
+| 01 | Sprint 1.1 | Fixes to Sprint 1.1, shared files and app setup |
+| 02 | SYS-01b | Roles for Interviewers, Hiring Managers & Management |
+| 03 | HR-11 | Record Candidate Consent for AI Use |
+| 04 | HR-10 | Bulk Upload CVs |
+| 05 | HR-10b | Bulk Upload Progress Screen |
+| 06 | HR-14 | Review & Correct Parsed CVs |
+| 07 | INT-01 | Tailored Interview Question Pack |
+| 08 | INT-02 | Score Against a Shared Rubric |
+| 09 | INT-03 | AI Summary of Interview Notes |
+| 10 | HR-07 | Move Candidates Through Stages |
+| 11 | HM-01 | Compare Shortlisted Candidates |
+| 12 | HM-02 | Record the Final Decision |
+| 13 | HR-08 | Respectful Outcome Messages |
+| 14 | HR-15 | Automatic Deletion After Retention Period |
+| 15 | HR-16 | Extend Retention With Candidate Agreement |
+| 16 | MGT-01 | Pipeline & Time-to-Hire Dashboard |
+| 17 | MGT-02 | Export Reports |
 
-The backend manages authentication, authorisation, business logic, document processing and AI integration.
+`package.json` in folder 01 builds and runs all of them together, so all 17 folders are needed.
 
-Supabase provides database services, authentication and private document storage.
+### In this folder (01)
 
-Google Gemini provides AI-assisted requirement generation and optional structured CV extraction.
+- Sign-in, positions and skills lists, CV reading and scoring, hidden-text checks, blind screening, ranking and the audit log.
+- Shared parts: the database connection, the AI (`backend/src/artificial-intelligence`), the menu, buttons and styles.
+- Database scripts (`database/migrations`) and screen notes (`docs`).
 
-## Project Structure
+## Setup
 
-- `backend/` — NestJS backend application.
-- `frontend/` — React frontend application.
-- `database/` — Database architecture and security documentation.
-- `supabase/` — Supabase CLI configuration.
-- `README.md` — Main project documentation.
-- `.gitignore` — Git exclusion configuration.
+You need Node.js, npm, Git and access to the team's Supabase project. This repository does not include a full database export, so a brand new Supabase project cannot be built from it alone.
 
-## Installation and Local Setup
+### 1. Database
 
-### Prerequisites
+On a database that does not have them yet, run these in the Supabase SQL Editor, in this order:
 
-- Node.js
-- npm
-- Git
-- A configured Supabase project
-- Google Gemini API credentials
+1. `01 Sprint 1.1 fixes, shared files and app setup/database/migrations/sprint_1_2.sql`
+2. `01 Sprint 1.1 fixes, shared files and app setup/database/migrations/sprint_1_2_hirelens.sql`
+3. `01 Sprint 1.1 fixes, shared files and app setup/database/migrations/design_guide_v3.sql`
+4. `03 HR-11 - Record Candidate Consent for AI Use/database/migrations/consent_after_upload.sql`
+5. `10 HR-07 - Move Candidates Through Stages/database/migrations/interviewer_availability.sql`
+6. `01 Sprint 1.1 fixes, shared files and app setup/database/migrations/audit_log_protection.sql`
 
-### Backend Setup
+### 2. Settings
 
-Navigate to the backend directory:
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file using `backend/.env.example` as the configuration template.
-
-Configure the required Supabase and Gemini credentials.
-
-Build and start the backend:
-
-```bash
-npm run build
-npm start
-```
-
-The backend runs on port 3000 by default.
-
-### Frontend Setup
-
-Open a separate terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open the local URL displayed by Vite, normally:
-
-http://localhost:5173
-
-Both the frontend and backend must remain running during local development.
-
-### Windows PowerShell
-
-If PowerShell blocks npm script execution, use `npm.cmd` instead of `npm`.
-
-## Environment Variables
+Create a file named `.env` in the `01 Sprint 1.1 fixes, shared files and app setup` folder. Ask a teammate for the keys privately. **Never commit `.env`.**
 
 | Variable | Purpose |
 |---|---|
-| PORT | Backend server port |
-| SUPABASE_URL | Supabase project URL |
-| SUPABASE_KEY | Supabase publishable key |
-| SUPABASE_SECRET_KEY | Server-side Supabase secret key |
-| GEMINI_API_KEY | Google Gemini API credential |
-| GEMINI_MODEL | Configured Gemini model |
-| AI_CV_EXTRACTION_ENABLED | Enables optional AI CV extraction |
+| `PORT` | Server port (3000) |
+| `SUPABASE_URL` | Supabase project address |
+| `SUPABASE_KEY` | Publishable key |
+| `SUPABASE_SECRET_KEY` | Secret server key |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini access |
+| `AI_CV_EXTRACTION_ENABLED` | `true` to let AI read CVs (identity details are removed first). Use fictional CVs only. |
+| `AI_INTERVIEW_ASSIST_ENABLED` | AI help for interview questions and summaries |
+| `DATA_RETENTION_MONTHS`, `RETENTION_JOB_ENABLED` | Automatic deletion |
 
-Actual credentials must never be committed to GitHub.
+### 3. Install and run
 
-External AI CV extraction is disabled by default in the environment template and should only be enabled for approved fictional test data during prototype development.
+Open a terminal in the `01 Sprint 1.1 fixes, shared files and app setup` folder:
 
-## Database Configuration
+```bash
+cd "01 Sprint 1.1 fixes, shared files and app setup"
+npm install
+```
 
-The existing application uses a configured Supabase PostgreSQL database.
+Then start the server and the website in two separate terminals, both in that folder:
 
-Further information about database tables, relationships, functions, permissions and security controls is available in `database/README.md`.
+```bash
+npm run server
+```
 
-A complete executable database schema export is not currently included. Additional database setup is required when recreating the project in a new Supabase environment.
+```bash
+npm run website
+```
 
-## Sprint 1.1 Implementation
+Open http://localhost:5173. Keep both terminals running. In Windows PowerShell, use `npm.cmd` if `npm` is blocked.
 
-| Story ID | Feature | Status |
-|---|---|---|
-| TECH-01 | Project setup and CV parsing | Implemented |
-| SYS-01 | HR and candidate authentication | Implemented |
-| HR-01 | Position creation and AI requirement generation | Implemented |
-| HR-02 | Human approval of requirements | Implemented |
-| CAN-01 | CV upload and OCR | Prototype implemented |
-| HR-05 | Hidden-text detection | Prototype implemented |
-| HR-03 | Structured profiles and evidence matching | Implemented |
-| HR-06 | Blind screening | Implemented |
-| HR-04 | Candidate comparison and manual shortlisting | Implemented |
-| SYS-02 | Audit logging | Implemented |
+## Hosting on Vercel
 
-Implementation status represents prototype development and does not imply formal acceptance or production readiness.
+One Vercel project serves both the website and the server. The owner of this repository imports it with these settings:
+
+| Setting | Value |
+|---|---|
+| Framework Preset | Other |
+| Root Directory | leave as the repository root |
+| Build Command | `node "01 Sprint 1.1 fixes, shared files and app setup/host-on-vercel.js"` |
+| Install Command | `echo ok` |
+
+Add these Environment Variables before deploying: `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_CV_EXTRACTION_ENABLED`.
+
+`host-on-vercel.js` builds the app for the web, and `hosted-server.js` answers the `/api` addresses there.
+
+## Signing in
+
+Choose the tab that matches the account's role and use an `@surge.global` email. Ask the person who set up the database for the login details. Users are signed out after 30 minutes without activity.
 
 ## Testing
 
-Manual functional and security testing was conducted during Sprint 1.1.
+Testing so far has been manual. Automated tests are not included yet. Run `npm run build` in folder 01 to check that a change builds.
 
-Testing covered:
+## Responsible AI
 
-- HR and candidate authentication.
-- Position creation and requirement approval.
-- AI-assisted requirement generation.
-- Candidate applications and consent.
-- PDF and DOCX CV processing.
-- Scanned PDF OCR.
-- Prototype hidden-text detection.
-- Structured profile extraction.
-- Requirement matching.
-- Blind screening.
-- Candidate comparison.
-- Manual shortlisting.
-- Database security permissions.
-- Application regression testing.
-
-Frontend and backend production builds were completed successfully.
-
-Automated testing and further security validation are planned for subsequent development.
-
-## Responsible AI Principles
-
-The system is designed to assist HR professionals rather than replace human recruitment decisions.
-
-- AI-generated requirements require human approval.
-- Extracted information and evidence require human verification.
-- Candidate comparisons are based on recorded requirement coverage.
-- The application does not automatically make final hiring decisions.
-- AI-assisted CV processing requires candidate consent.
-- Suspicious document content is flagged for human review.
-
-## Known Limitations
-
-- Hidden-text detection does not cover every possible concealment technique.
-- DOCX hidden-text detection requires further development.
-- OCR accuracy depends on document quality.
-- Current OCR processing is configured for English.
-- AI-generated information may contain inaccuracies.
-- Candidate evidence requires independent human verification.
-- Production privacy and security safeguards require further validation.
-- Full database schema reproducibility remains outstanding.
-- Public deployment and deployed environment testing remain outstanding.
-
-## Future Development
-
-Potential Sprint 2 improvements include:
-
-- Automated functional and integration testing.
-- Enhanced hidden-text detection.
-- Improved evidence validation.
-- Further privacy and security controls.
-- Improved error handling.
-- User interface refinements.
-- Deployment and operational improvements.
-
-## Project Status
-
-Sprint 1.1 — Functional local prototype with manual testing completed and further deployment and validation pending.
-
-Developed as part of an academic group software development project at APIIT Sri Lanka.
+- AI-generated requirements need human approval.
+- Identity details are removed from CV text before the AI reads it. The removal is rule-based, so test it with fictional CVs and do not treat it as guaranteed.
+- Evidence must be found in the CV.
+- No shortlisting, rejection or hiring happens without a person.

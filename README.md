@@ -5,7 +5,7 @@ HireLens is a web-based recruitment support system. It helps HR screen CVs again
 ## Academic Project
 
 - Institution: APIIT Sri Lanka
-- Module: COMP50074 — Professional Practice and Project Management
+- Module: COMP50074 - Professional Practice and Project Management
 - Project Type: Group Software Development Project
 - Development Phases: Sprint 1.1 (core screening) and Sprint 1.2 (the rest of the hiring process)
 
